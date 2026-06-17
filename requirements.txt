@@ -1,0 +1,13 @@
+# Core dependencies for the Strategy-Routed GraphRAG reference code.
+# Pin versions to your environment as needed; these are the libraries used.
+numpy
+pyarrow
+beautifulsoup4
+requests
+sentence-transformers
+faiss-cpu
+torch
+datasets
+streamlit
+matplotlib
+openai            # DeepSeek is called via an OpenAI-compatible client

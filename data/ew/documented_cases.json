@@ -1,0 +1,106 @@
+{
+  "_meta": {
+    "version": "v1",
+    "date": "2026-06-11",
+    "scope": "Model-level EW intelligence from WELL-DOCUMENTED, open-source HISTORICAL cases (declassified / widely published). Unlike doctrine-derived推导, each radar here carries what was ACTUALLY used against it in combat and how its operators responded, with citations. Still open-source; not current/classified performance.",
+    "note": "These SAM/acquisition radars are the realistic *targets* of radar countermeasures (SEAD). Added as threat profiles so the advisor reasons over real adversary systems, not friendly airborne radars."
+  },
+  "radars": [
+    {
+      "name": "SNR-75 Fan Song",
+      "aliases": ["Fan Song", "SNR-75", "RSNA-75", "SA-2 制导雷达", "S-75 tracking radar", "SA-2 Guideline radar", "范歌"],
+      "role": "S-75/SA-2 防空导弹的制导/跟踪雷达",
+      "purpose": ["SAM_guidance"], "tracking_method": "lobe_switching", "bands": ["E", "F"],
+      "case": {
+        "conflict": "越南战争 (1965–1973)",
+        "countermeasures_used": [
+          {"what": "AGM-45 Shrike 反辐射导弹", "tech": "arm"},
+          {"what": "QRC-160 / ALQ 噪声干扰吊舱", "tech": "barrage_noise"},
+          {"what": "Wild Weasel 猎杀战术 (F-100F/F-105G)", "tech": null}
+        ],
+        "counter_counter": [
+          "雷达关机 (EMCON)：使 Shrike 失去辐射源、导引失的",
+          "改用光学/三点法手动制导，规避电子干扰",
+          "被动寻的 (track-on-jam)：直接对噪声干扰源测角发射",
+          "波束指偏后短暂关机，诱使 Shrike 沿旧波束飞离后坠地"
+        ],
+        "outcome": "反辐射与关机互相克制，干扰与被动寻的互相升级，形成长期拉锯",
+        "lesson": "反辐射可被 EMCON 化解；噪声压制会促使对方改用被动寻的/光学制导——单一手段无法持久压制",
+        "sources": [
+          "https://en.wikipedia.org/wiki/S-75_Dvina",
+          "https://media.defense.gov/2017/Dec/29/2001861994/-1/-1/0/T_HEWITT_PLANTING_SEEDS.PDF"
+        ]
+      }
+    },
+    {
+      "name": "1S91 Straight Flush",
+      "aliases": ["Straight Flush", "1S91", "SA-6 制导雷达", "2K12 Kub radar", "SA-6 Gainful radar", "直接刷"],
+      "role": "2K12 Kub/SA-6 机动防空导弹的搜索/跟踪/连续波照射雷达",
+      "purpose": ["SAM_guidance", "fire_control"], "tracking_method": "cw_illuminator", "bands": ["G", "H"],
+      "case": {
+        "conflict": "贝卡谷地之战 / 鼹鼠行动19 (1982)",
+        "countermeasures_used": [
+          {"what": "诱饵无人机 (Mastiff/Scout) 诱使 SAM 开机暴露", "tech": null},
+          {"what": "反辐射导弹 (Shrike/Standard ARM)", "tech": "arm"},
+          {"what": "波音707 远距支援干扰 (压制C2与雷达)", "tech": "barrage_noise"},
+          {"what": "E-2C 预警机实时战场管理 + ELINT 定位", "tech": null}
+        ],
+        "counter_counter": [
+          "机动转移阵地",
+          "关机规避 (19部中2部仅靠关机幸存，但也因此无法交战)"
+        ],
+        "outcome": "6小时内 17/19 个 SA-6 营被摧毁；幸存2部因关机而失能",
+        "lesson": "诱饵无人机诱骗开机 + ELINT 定位 + 反辐射/远距干扰的组合，对机动 SAM 雷达具决定性效果",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Operation_Mole_Cricket_19",
+          "https://www.airandspaceforces.com/article/0602bekaa/"
+        ]
+      }
+    },
+    {
+      "name": "SNR-125 Low Blow",
+      "aliases": ["Low Blow", "SNR-125", "SA-3 制导雷达", "S-125 Neva radar", "SA-3 Goa radar", "低吹"],
+      "role": "S-125 Neva/SA-3 防空导弹的制导/跟踪雷达",
+      "purpose": ["SAM_guidance"], "tracking_method": "lobe_switching", "bands": ["I"],
+      "case": {
+        "conflict": "盟军行动 / 科索沃 (1999) — 击落 F-117",
+        "countermeasures_used": [
+          {"what": "EA-6B Prowler 随队干扰 (标准 SEAD 配置)", "tech": "barrage_noise"},
+          {"what": "AGM-88 HARM 反辐射", "tech": "arm"}
+        ],
+        "counter_counter": [
+          "极短脉冲式开机 (≤17秒) 规避 HARM 锁定",
+          "配合低频 P-15 Flat Face 探测隐身目标",
+          "利用 NATO 可预测航线 + 当日 EA-6B 因天气停飞的干扰空窗"
+        ],
+        "outcome": "1999-03-27 击落一架 F-117 (史上首次击落隐身机)",
+        "lesson": "短促开机的 EMCON + 低频探测 + 干扰掩护缺口，可挫败‘隐身+SEAD’组合——干扰支援一旦缺位，代价高昂",
+        "sources": [
+          "https://en.wikipedia.org/wiki/1999_F-117A_shootdown"
+        ]
+      }
+    },
+    {
+      "name": "P-15 Flat Face",
+      "aliases": ["Flat Face", "P-15", "Squat Eye", "P-15 Tropa", "扁脸"],
+      "role": "VHF 米波 2D 警戒/目标指示雷达 (常为 SA-3 等提供引导)",
+      "purpose": ["acquisition", "search"], "tracking_method": "none", "bands": ["A"],
+      "case": {
+        "conflict": "盟军行动 / 科索沃 (1999)",
+        "countermeasures_used": [
+          {"what": "压制干扰 + HARM (随 SEAD 包)", "tech": "barrage_noise"}
+        ],
+        "counter_counter": [
+          "米波 (VHF) 波段对优化于高频隐身的 F-117 仍有探测能力",
+          "短促开机规避反辐射"
+        ],
+        "outcome": "低频探测为 1999 年击落 F-117 提供了关键早期预警",
+        "lesson": "米波警戒雷达是抗隐身的现实手段；其低频、大孔径使机载小平台干扰困难，需大功率或远距支援",
+        "sources": [
+          "https://en.wikipedia.org/wiki/1999_F-117A_shootdown",
+          "https://en.wikipedia.org/wiki/P-15_radar"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use RadarKG-QA-499 or the Strategy-Routed GraphRAG code, please cite the associated paper(s)."
+title: "RadarKG-QA-499 and Strategy-Routed GraphRAG"
+authors:
+  - family-names: "Author"
+    given-names: "Name"
+date-released: 2026-06-16
+license: MIT
+keywords:
+  - knowledge graph question answering
+  - graph retrieval-augmented generation
+  - typed retrieval operators
+  - electronic warfare decision support
+references:
+  - type: article
+    title: "Beyond Top-K: A Typed Operator Suite for Answer-Geometry Mismatches in Knowledge Graph Question Answering"
+    authors:
+      - family-names: "Author"
+        given-names: "Name"
+    year: 2026
+  - type: article
+    title: "A Strategy-Routed, Auditable Decision-Support System for Radar Electronic-Warfare Intelligence Analysis"
+    authors:
+      - family-names: "Author"
+        given-names: "Name"
+    year: 2026

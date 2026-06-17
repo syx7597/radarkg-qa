@@ -1,0 +1,363 @@
+{
+  "_meta": {
+    "version": "v2",
+    "date": "2026-06-11",
+    "scope": "doctrine/textbook-level open-source EW knowledge for explainable decision support; effectiveness ratings are heuristic and NOT measured.",
+    "sources": [
+      "Schleher, Electronic Warfare in the Information Age",
+      "Adamy, EW 101 / EW 102 / EW 103",
+      "radartutorial.eu (ECCM section)",
+      "FAS / man.fas.org Navy EW fundamentals, Chapter 11 Countermeasures",
+      "EMSOPEDIA (emsopedia.org) — deception jamming / anti-monopulse entries",
+      "Anti-monopulse jamming & cross-eye literature (IEEE/arXiv 2503.00285 survey)"
+    ],
+    "enums": {
+      "tracking_method": ["monopulse", "conical_scan", "lobe_switching", "sequential_lobing", "TWS", "range_gate", "cw_illuminator", "none"],
+      "scan_type": ["circular", "sector", "raster", "phased", "track"],
+      "purpose": ["search", "acquisition", "track", "fire_control", "SAM_guidance", "GCI", "AEW", "EW", "navigation", "multifunction", "early_warning"]
+    },
+    "default_confidence": 0.85,
+    "evidence_type": "doctrine_heuristic"
+  },
+
+  "jamming_techniques": [
+    {
+      "id": "spot_noise", "name_zh": "瞄准式噪声干扰", "name_en": "Spot Noise Jamming",
+      "category": "noise", "subcategory": "denial",
+      "effective_against": ["search", "acquisition", "GCI"],
+      "condition": "目标雷达频率固定或慢变；干扰带宽对准雷达带宽以集中功率",
+      "limitation": "频带必须实时对准；遇频率捷变即失效",
+      "defeated_by": ["freq_agility", "sidelobe_canceller", "home_on_jam", "pulse_compression"],
+      "geometry_note": "功率密度最高但仅压制单一频点",
+      "description": "把全部干扰功率集中在与雷达带宽相同的窄带内，抬高其噪声底以降低探测距离。"
+    },
+    {
+      "id": "barrage_noise", "name_zh": "拦阻式噪声干扰", "name_en": "Barrage Noise Jamming",
+      "category": "noise", "subcategory": "denial",
+      "effective_against": ["search", "acquisition", "GCI"],
+      "condition": "目标频率捷变或多部异频雷达；牺牲功率密度换频谱覆盖",
+      "limitation": "单位带宽功率低、烧穿距离近；对高ERP雷达效果有限",
+      "defeated_by": ["sidelobe_canceller", "cfar", "home_on_jam", "burnthrough_mode", "low_sidelobe_antenna"],
+      "geometry_note": "宽带覆盖、对频率捷变有效",
+      "description": "把干扰功率铺开到很宽的频带，覆盖捷变/多部雷达，代价是功率密度下降。"
+    },
+    {
+      "id": "sweep_noise", "name_zh": "扫频噪声干扰", "name_en": "Swept Noise Jamming",
+      "category": "noise", "subcategory": "denial",
+      "effective_against": ["search", "acquisition"],
+      "condition": "对多频点轮流压制，兼顾功率密度与覆盖",
+      "limitation": "任一频点仅周期性被压制，存在间隙",
+      "defeated_by": ["freq_agility", "cfar", "burnthrough_mode"],
+      "geometry_note": "在瞄准与拦阻之间折中",
+      "description": "用调频方式让窄带强噪声在宽频段内来回扫掠，兼顾覆盖与功率密度。"
+    },
+    {
+      "id": "cover_pulse", "name_zh": "掩护脉冲/AGC 抬压", "name_en": "Cover Pulse Jamming",
+      "category": "noise", "subcategory": "denial",
+      "effective_against": ["range_gate", "conical_scan", "fire_control"],
+      "condition": "发射高功率窄脉冲激励雷达 AGC、压低前端增益，为距离/角度欺骗铺垫",
+      "limitation": "对具增益管理/前沿处理的现代接收机有限",
+      "defeated_by": ["leading_edge_track", "cfar"],
+      "geometry_note": "常作为 RGPO/角度欺骗的前置手段",
+      "description": "用高功率脉冲触发雷达自动增益控制(AGC)，压低对真实回波的灵敏度，为后续欺骗创造条件。"
+    },
+    {
+      "id": "rgpo", "name_zh": "距离门拖引", "name_en": "Range Gate Pull-Off",
+      "category": "deception", "subcategory": "range_deception",
+      "effective_against": ["range_gate", "conical_scan", "fire_control", "track"],
+      "condition": "DRFM 相干转发渐增延时的强回波，把距离波门拖离真目标",
+      "limitation": "需脉间相位相干；对前沿跟踪与 PRF 抖动失效",
+      "defeated_by": ["leading_edge_track", "prf_jitter"],
+      "geometry_note": "自卫式常用；模拟目标远离",
+      "description": "DRFM 转发逐渐延时、逐步增强的假回波，把雷达距离跟踪波门从真目标上拖走。"
+    },
+    {
+      "id": "rgpi", "name_zh": "距离门拖入", "name_en": "Range Gate Pull-In",
+      "category": "deception", "subcategory": "range_deception",
+      "effective_against": ["range_gate", "fire_control", "track"],
+      "condition": "在真回波前发射高功率脉冲，模拟目标接近、把波门拖向前方假目标",
+      "limitation": "对随机/抖动 PRF 系统失效（无法预测下一脉冲时刻）",
+      "defeated_by": ["random_prf", "prf_jitter", "leading_edge_track"],
+      "geometry_note": "模拟目标接近；需预测 PRF",
+      "description": "在真回波到达前转发高功率假回波，把距离波门拖向前方，制造目标逼近假象。"
+    },
+    {
+      "id": "vgpo", "name_zh": "速度门拖引", "name_en": "Velocity Gate Pull-Off",
+      "category": "deception", "subcategory": "doppler_deception",
+      "effective_against": ["cw_illuminator", "SAM_guidance", "fire_control"],
+      "condition": "转发频移假信号，缓慢改变假回波多普勒以拖走速度波门",
+      "limitation": "对设保护波门/前沿处理的脉冲多普勒有限",
+      "defeated_by": ["leading_edge_track", "guard_gate"],
+      "geometry_note": "对半主动连续波照射制导尤其重要",
+      "description": "发射频移假信号把雷达的速度跟踪波门从真目标多普勒上拖走。"
+    },
+    {
+      "id": "inverse_gain", "name_zh": "倒相增益角度欺骗", "name_en": "Inverse Gain Jamming",
+      "category": "deception", "subcategory": "angle_deception",
+      "effective_against": ["conical_scan", "lobe_switching", "sequential_lobing"],
+      "condition": "与扫描同步、在天线背离时反相放大，制造错误角误差",
+      "limitation": "对单脉冲完全无效（单脉冲不靠时序幅度比较测角）",
+      "defeated_by": ["monopulse"],
+      "geometry_note": "经典反圆锥扫描手段",
+      "description": "与雷达圆锥扫描/波瓣切换同步、反相地调制干扰幅度，制造错误角度误差信号。"
+    },
+    {
+      "id": "agc_jamming", "name_zh": "AGC 角度欺骗", "name_en": "AGC Jamming",
+      "category": "deception", "subcategory": "angle_deception",
+      "effective_against": ["conical_scan", "sequential_lobing"],
+      "condition": "高功率窄脉冲扰乱圆锥扫描的 AGC，破坏其幅度调制测角",
+      "limitation": "对单脉冲无效",
+      "defeated_by": ["monopulse"],
+      "geometry_note": "针对圆锥扫描的增益控制环",
+      "description": "用脉冲扰动圆锥扫描雷达的自动增益控制，使其扫描幅度信息失真、测角错误。"
+    },
+    {
+      "id": "cross_eye", "name_zh": "交叉眼角度欺骗", "name_en": "Cross-Eye Jamming",
+      "category": "deception", "subcategory": "angle_deception",
+      "effective_against": ["monopulse", "fire_control", "SAM_guidance"],
+      "condition": "两路相干、相位相反的辐射源在雷达处制造波前畸变，使单脉冲测角偏离",
+      "limitation": "工程上要求两孔径相干、间距大、幅相严格平衡，失衡即效能骤降",
+      "defeated_by": [],
+      "geometry_note": "少数能对抗单脉冲的角度欺骗之一",
+      "description": "两个相干反相辐射源使单脉冲雷达接收波前法线偏离真目标，诱偏角度跟踪（波前畸变）。"
+    },
+    {
+      "id": "cross_pol", "name_zh": "交叉极化角度欺骗", "name_en": "Cross-Polarization Jamming",
+      "category": "deception", "subcategory": "angle_deception",
+      "effective_against": ["monopulse", "fire_control"],
+      "condition": "发射与雷达正交极化的强信号，污染单脉冲和/差通道、使其‘驶离’真目标",
+      "limitation": "需很高交叉极化纯度与功率；遇极化分集/极化滤波失效",
+      "defeated_by": ["polarization_diversity"],
+      "geometry_note": "激励天线交叉极化(Condon)方向图",
+      "description": "用正交极化信号激励天线交叉极化方向图，在单脉冲和/差通道引入错误角误差。"
+    },
+    {
+      "id": "terrain_bounce", "name_zh": "地形反射角度欺骗", "name_en": "Terrain Bounce Jamming",
+      "category": "deception", "subcategory": "angle_deception",
+      "effective_against": ["monopulse", "fire_control"],
+      "condition": "向地/海面照射干扰，经反射形成下方镜像源诱偏俯仰角",
+      "limitation": "依赖低空几何与反射面；俯仰诱偏为主",
+      "defeated_by": [],
+      "geometry_note": "低空场景对单脉冲俯仰跟踪有效",
+      "description": "把干扰能量经地/海面反射进入雷达，形成下方镜像源拉低跟踪角。"
+    },
+    {
+      "id": "formation_jamming", "name_zh": "编队/质心干扰", "name_en": "Formation (Centroid) Jamming",
+      "category": "deception", "subcategory": "angle_deception",
+      "effective_against": ["monopulse", "track", "fire_control"],
+      "condition": "同一分辨单元内多个干扰平台，迫使雷达跟踪几何质心而非单一目标",
+      "limitation": "需多平台协同、保持在同一分辨单元；高分辨雷达可分辨",
+      "defeated_by": [],
+      "geometry_note": "对单脉冲也有效（不依赖幅度时序）",
+      "description": "多架载机/平台在同一分辨单元内同时辐射，使单脉冲跟踪到编队质心，引入角误差。"
+    },
+    {
+      "id": "blink_jamming", "name_zh": "闪烁干扰", "name_en": "Blinking Jamming",
+      "category": "deception", "subcategory": "angle_deception",
+      "effective_against": ["monopulse", "track", "fire_control"],
+      "condition": "两个/多个平台交替开关干扰，使跟踪环在两者间振荡、无法稳定锁定",
+      "limitation": "需协同闪烁节奏；过快/过慢均降低效果",
+      "defeated_by": [],
+      "geometry_note": "对单脉冲角跟踪制造往复误差",
+      "description": "多平台交替开/关干扰，使雷达角跟踪在目标间来回摆动，造成持续跟踪误差。"
+    },
+    {
+      "id": "false_targets_drfm", "name_zh": "多假目标/DRFM 欺骗", "name_en": "Multiple False Targets (DRFM)",
+      "category": "deception", "subcategory": "false_target",
+      "effective_against": ["TWS", "search", "surveillance", "acquisition"],
+      "condition": "DRFM 相干复制并以不同时延/多普勒多份转发，生成大量逼真假目标",
+      "limitation": "对具旁瓣匿影/PRF 抖动/航迹质量门限的系统部分失效",
+      "defeated_by": ["sidelobe_blanking", "prf_jitter"],
+      "geometry_note": "使 TWS/搜索航迹处理过载、真目标淹没",
+      "description": "DRFM 存储雷达脉冲并以不同时延/多普勒多份转发(含 MRDFT 距离-多普勒假目标)，淹没真目标。"
+    },
+    {
+      "id": "chaff", "name_zh": "箔条", "name_en": "Chaff",
+      "category": "passive", "subcategory": "reflector",
+      "effective_against": ["search", "range_gate", "SAM_guidance", "track"],
+      "condition": "投放半波长偶极子云形成强杂波/假目标",
+      "limitation": "箔条云速度低；遇 MTI/多普勒鉴别易被滤除",
+      "defeated_by": ["mti_pulse_doppler"],
+      "geometry_note": "对无 MTI/多普勒鉴别的雷达有效",
+      "description": "投放大量谐振偶极子形成雷达强反射云，遮蔽真目标或破坏距离跟踪。"
+    },
+    {
+      "id": "decoy_towed", "name_zh": "拖曳/消耗式诱饵", "name_en": "Towed / Expendable Decoy",
+      "category": "passive", "subcategory": "decoy",
+      "effective_against": ["fire_control", "SAM_guidance", "track"],
+      "condition": "提供比本体更强的假目标，诱导导弹/跟踪门转移",
+      "limitation": "对能分辨诱饵-载机的高分辨/双基雷达有限",
+      "defeated_by": [],
+      "geometry_note": "对末制导/单脉冲火控有诱偏作用",
+      "description": "拖曳或抛撒一个高 RCS/有源诱饵，把跟踪/制导从载机转移到诱饵上。"
+    }
+  ],
+
+  "eccm_techniques": [
+    {"id": "freq_agility", "name_zh": "频率捷变", "name_en": "Frequency Agility", "category": "parameter",
+     "defeats": ["spot_noise", "sweep_noise"],
+     "description": "脉间/脉组快速跳频，使瞄准式与扫频干扰难以持续对准。"},
+    {"id": "prf_jitter", "name_zh": "PRF 抖动/参差", "name_en": "PRF Jitter / Stagger", "category": "parameter",
+     "defeats": ["rgpo", "rgpi", "false_targets_drfm"],
+     "description": "随机化脉冲重复周期，破坏依赖周期预测的转发/拖引干扰。"},
+    {"id": "random_prf", "name_zh": "随机 PRF", "name_en": "Random PRF", "category": "parameter",
+     "defeats": ["rgpi"],
+     "description": "完全随机的脉冲间隔使拖入类干扰无法预测下一脉冲时刻而失效。"},
+    {"id": "monopulse", "name_zh": "单脉冲测角", "name_en": "Monopulse Tracking", "category": "antenna",
+     "defeats": ["inverse_gain", "agc_jamming"],
+     "description": "单个脉冲内同时获得角误差，天然抗幅度/序列波瓣类角度欺骗。"},
+    {"id": "sidelobe_blanking", "name_zh": "旁瓣匿影", "name_en": "Sidelobe Blanking (SLB)", "category": "antenna",
+     "defeats": ["false_targets_drfm"],
+     "description": "用辅助天线检测并抑制经旁瓣进入的强脉冲/假目标。"},
+    {"id": "sidelobe_canceller", "name_zh": "旁瓣对消", "name_en": "Sidelobe Canceller (SLC)", "category": "antenna",
+     "defeats": ["spot_noise", "barrage_noise"],
+     "description": "用辅助通道自适应对消从旁瓣进入的噪声干扰。"},
+    {"id": "low_sidelobe_antenna", "name_zh": "低旁瓣天线", "name_en": "Low-Sidelobe Antenna", "category": "antenna",
+     "defeats": ["barrage_noise"],
+     "description": "极低旁瓣电平减少旁瓣进入的干扰，并使反辐射导弹难以锁定旁瓣。"},
+    {"id": "pulse_compression", "name_zh": "脉冲压缩", "name_en": "Pulse Compression", "category": "processing",
+     "defeats": ["spot_noise"],
+     "description": "大时宽带宽积波形提升处理增益与抗噪声/抗简单转发能力。"},
+    {"id": "mti_pulse_doppler", "name_zh": "MTI/脉冲多普勒", "name_en": "MTI / Pulse-Doppler", "category": "processing",
+     "defeats": ["chaff"],
+     "description": "按多普勒速度鉴别，滤除箔条等低速无源杂波。"},
+    {"id": "cfar", "name_zh": "恒虚警处理", "name_en": "CFAR", "category": "processing",
+     "defeats": ["barrage_noise", "sweep_noise", "cover_pulse"],
+     "description": "自适应门限随噪声底变化，维持检测、抑制噪声干扰致虚警。"},
+    {"id": "leading_edge_track", "name_zh": "前沿跟踪", "name_en": "Leading-Edge Tracking", "category": "processing",
+     "defeats": ["rgpo", "rgpi", "vgpo", "cover_pulse"],
+     "description": "跟踪回波前沿，先于拖引假信号建立，抗距离/速度门拖引。"},
+    {"id": "home_on_jam", "name_zh": "干扰源寻的", "name_en": "Home-On-Jam (HOJ)", "category": "operational",
+     "defeats": ["spot_noise", "barrage_noise"],
+     "description": "把强噪声干扰当作信标，导弹/雷达直接对干扰源测角寻的。"},
+    {"id": "polarization_diversity", "name_zh": "极化分集/极化滤波", "name_en": "Polarization Diversity", "category": "antenna",
+     "defeats": ["cross_pol"],
+     "description": "极化分集接收与滤波抑制正交极化干扰，挫败交叉极化欺骗。"},
+    {"id": "burnthrough_mode", "name_zh": "烧穿模式", "name_en": "Burnthrough Mode", "category": "operational",
+     "defeats": ["barrage_noise", "sweep_noise"],
+     "description": "提高功率/驻留、缩窄波束以在近距烧穿噪声干扰恢复探测。"},
+    {"id": "guard_gate", "name_zh": "保护波门", "name_en": "Guard Gate", "category": "processing",
+     "defeats": ["vgpo"],
+     "description": "用保护波门监视真目标多普勒/距离，抑制门拖引转移。"},
+    {"id": "decoy_transmitter", "name_zh": "诱饵发射机", "name_en": "Decoy Transmitter", "category": "operational",
+     "defeats": [],
+     "description": "在雷达站附近布设诱饵辐射源诱偏反辐射导弹（站点级抗 SEAD），不影响软杀伤干扰。"}
+  ],
+
+  "recommendation_rules": [
+    {
+      "id": "R-MONO-CROSSEYE",
+      "if": {"tracking_method": "monopulse"},
+      "recommend": ["cross_eye"], "avoid": ["inverse_gain", "agc_jamming"],
+      "rationale": "单脉冲在单脉冲内测角，抗幅度/序列波瓣欺骗；交叉眼用两路相干反相辐射制造波前畸变诱偏角跟踪。",
+      "limitation": "交叉眼需两孔径相干、间距大、幅相严格平衡，失衡则效能骤降。",
+      "source": "EMSOPEDIA anti-monopulse; Cross-eye literature (arXiv 2503.00285)", "confidence": 0.82
+    },
+    {
+      "id": "R-MONO-CROSSPOL",
+      "if": {"tracking_method": "monopulse"},
+      "recommend": ["cross_pol"], "avoid": [],
+      "rationale": "交叉极化污染单脉冲和/差通道使其‘驶离’真目标，是另一类对单脉冲有效的角度欺骗。",
+      "limitation": "需很高交叉极化纯度与功率；遇极化分集/极化滤波失效。",
+      "source": "EMSOPEDIA cross-polarization", "confidence": 0.75
+    },
+    {
+      "id": "R-MONO-MULTI",
+      "if": {"tracking_method": "monopulse"},
+      "recommend": ["formation_jamming", "blink_jamming"], "avoid": [],
+      "rationale": "对单脉冲不靠单平台欺骗：多平台编队迫使跟踪质心、闪烁干扰使角跟踪往复振荡。",
+      "limitation": "需多平台协同并维持在同一分辨单元；高分辨雷达可分辨。",
+      "source": "Anti-monopulse jamming survey (formation/blink)", "confidence": 0.7
+    },
+    {
+      "id": "R-MONO-TERRAIN",
+      "if": {"tracking_method": "monopulse", "purpose": ["fire_control", "SAM_guidance"]},
+      "recommend": ["terrain_bounce", "decoy_towed"], "avoid": [],
+      "rationale": "低空火控/制导场景可用地形反射镜像诱偏俯仰，并以拖曳诱饵转移末段跟踪。",
+      "source": "FAS Navy EW Ch.11; Adamy EW102", "confidence": 0.72
+    },
+    {
+      "id": "R-CONICAL",
+      "if": {"tracking_method": ["conical_scan", "lobe_switching", "sequential_lobing"]},
+      "recommend": ["inverse_gain", "agc_jamming"], "avoid": [],
+      "rationale": "幅度比较/序列波瓣测角对与扫描同步反相的倒相增益、以及扰动 AGC 的角度欺骗敏感。",
+      "source": "Schleher EW; aivon jamming taxonomy", "confidence": 0.85
+    },
+    {
+      "id": "R-RANGEGATE",
+      "if": {"tracking_method": "range_gate"},
+      "recommend": ["rgpo", "rgpi", "cover_pulse", "chaff"], "avoid": [],
+      "rationale": "距离波门跟踪可被距离门拖引(出/入)、掩护脉冲压 AGC 或箔条破坏。",
+      "limitation": "对前沿跟踪与随机/抖动 PRF 失效。",
+      "source": "EMSOPEDIA RGPO/RGPI; aivon", "confidence": 0.8
+    },
+    {
+      "id": "R-CW-VEL",
+      "if": {"tracking_method": "cw_illuminator"},
+      "recommend": ["vgpo", "decoy_towed"], "avoid": [],
+      "rationale": "半主动连续波照射用速度门跟踪，速度门拖引与诱饵有效。",
+      "limitation": "对设保护波门的脉冲多普勒效果下降。",
+      "source": "Adamy EW102; EMSOPEDIA VGPO", "confidence": 0.8
+    },
+    {
+      "id": "R-TWS",
+      "if": {"tracking_method": "TWS"},
+      "recommend": ["false_targets_drfm"], "avoid": [],
+      "rationale": "边扫边跟依赖航迹关联，大量 DRFM 假目标(MRDFT)可致航迹处理过载。",
+      "limitation": "对具旁瓣匿影/PRF 抖动/航迹质量门限的系统部分失效。",
+      "source": "Adamy EW101; EMSOPEDIA spoofing", "confidence": 0.8
+    },
+    {
+      "id": "R-SEARCH-NOISE",
+      "if": {"purpose": ["search", "acquisition", "GCI", "AEW", "early_warning"]},
+      "recommend": ["barrage_noise", "spot_noise"], "avoid": [],
+      "rationale": "搜索/警戒/引导雷达以探测距离为关键，噪声压制降低其作用距离。",
+      "source": "FAS Navy EW Ch.11", "confidence": 0.8
+    },
+    {
+      "id": "R-SEARCH-FALSE",
+      "if": {"purpose": ["search", "acquisition"], "scan_type": "phased"},
+      "recommend": ["false_targets_drfm"], "avoid": [],
+      "rationale": "相控阵搜索/截获雷达常做多目标航迹处理，DRFM 假目标可制造虚假态势、消耗资源。",
+      "source": "EMSOPEDIA spoofing; DRFM literature", "confidence": 0.72
+    },
+    {
+      "id": "R-AGILE-FREQ",
+      "if": {"freq_agile": true},
+      "recommend": ["barrage_noise", "sweep_noise"], "avoid": ["spot_noise"],
+      "rationale": "频率捷变使瞄准式干扰难以持续对准，应改用拦阻/扫频或跟随式。",
+      "source": "radartutorial ECCM; Adamy EW101", "confidence": 0.85
+    },
+    {
+      "id": "R-PRF-AGILE",
+      "if": {"prf_agile": true},
+      "recommend": [], "avoid": ["rgpi"],
+      "note": "PRF 参差/随机使距离门拖入类干扰无法预测下一脉冲时刻，优先非距离类欺骗或噪声。",
+      "rationale": "随机/抖动 PRF 破坏依赖周期预测的距离欺骗。",
+      "source": "EMSOPEDIA RGPI; aivon", "confidence": 0.78
+    },
+    {
+      "id": "R-FIRECONTROL",
+      "if": {"purpose": ["fire_control", "SAM_guidance"]},
+      "recommend": ["decoy_towed", "chaff"], "avoid": [],
+      "rationale": "火控/制导雷达是高威胁，欺骗+无源诱饵结合诱偏末段跟踪/制导。",
+      "source": "FAS Navy EW Ch.11; Adamy EW102", "confidence": 0.75
+    },
+    {
+      "id": "R-LPI",
+      "if": {"lpi": true},
+      "recommend": [], "avoid": [],
+      "note": "LPI 雷达难以被 ESM 及时截获定参，提示先解决探测识别，再谈针对性干扰。",
+      "rationale": "低截获概率波形(宽带/低峰值/捷变)削弱 ESM 截获，干扰决策受限于先验情报。",
+      "source": "Adamy EW103", "confidence": 0.7
+    }
+  ],
+
+  "threat_priority_rules": [
+    {"if": {"purpose": ["SAM_guidance", "fire_control"]}, "priority": 5, "note": "末段制导/火控，直接致命"},
+    {"if": {"tracking_method": "monopulse"}, "priority_min": 4, "note": "高精度跟踪、难欺骗"},
+    {"if": {"purpose": ["acquisition", "GCI"]}, "priority": 3, "note": "目标指示/引导"},
+    {"if": {"purpose": ["search", "AEW", "early_warning"]}, "priority": 2, "note": "广域探测/预警"},
+    {"if": {"purpose": ["navigation"]}, "priority": 1, "note": "非武器关联"}
+  ]
+}

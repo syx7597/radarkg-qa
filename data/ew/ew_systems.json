@@ -1,0 +1,131 @@
+{
+  "_meta": {
+    "version": "v1",
+    "date": "2026-06-09",
+    "scope": "Open-source reference inventory of real EW systems (jammers / decoys / RWR / anti-radiation). Band coverage and technique support are GENERALISED capability at doctrine/reference level (from public sources e.g. Wikipedia, manufacturer briefs), NOT classified performance. Country-tagged; the advisor can filter by friendly side.",
+    "band_note": "bands use a mixed IEEE/NATO letter set; broadband=true systems are treated as covering any threat band.",
+    "technique_ids_ref": "data/ew/doctrine_map.json jamming_techniques"
+  },
+  "systems": [
+    {
+      "id": "an_alq-99", "name_en": "AN/ALQ-99 TJS", "name_zh": "AN/ALQ-99 战术干扰系统",
+      "ew_type": "jammer", "country": "美国", "platform": "EA-6B / EA-18G",
+      "broadband": true, "bands": ["VHF", "UHF", "L", "S", "C", "X"],
+      "techniques": ["spot_noise", "barrage_noise", "sweep_noise", "cover_pulse"],
+      "source": "open-source/Wikipedia",
+      "note": "经典宽带战术干扰吊舱，覆盖米波至X波段的压制干扰；逐步被NGJ替换。"
+    },
+    {
+      "id": "an_alq-249", "name_en": "AN/ALQ-249 NGJ-MB", "name_zh": "下一代干扰机(中频段)",
+      "ew_type": "jammer", "country": "美国", "platform": "EA-18G",
+      "broadband": false, "bands": ["S", "C", "X", "Ku", "E", "F", "G", "H", "I", "J"],
+      "techniques": ["barrage_noise", "sweep_noise", "false_targets_drfm", "rgpo", "rgpi", "vgpo", "cross_pol", "cover_pulse"],
+      "source": "open-source/Raytheon brief",
+      "note": "AESA体制、DRFM，支持压制+假目标+距离/速度门拖引；具相位/极化类角度干扰潜力。"
+    },
+    {
+      "id": "an_alq-131", "name_en": "AN/ALQ-131", "name_zh": "AN/ALQ-131 干扰吊舱",
+      "ew_type": "jammer", "country": "美国", "platform": "多型战术机",
+      "broadband": false, "bands": ["S", "C", "X", "Ku", "E", "F", "G", "H", "I", "J"],
+      "techniques": ["spot_noise", "barrage_noise", "rgpo", "rgpi", "vgpo", "cover_pulse", "agc_jamming", "inverse_gain"],
+      "source": "open-source/Wikipedia",
+      "note": "模块化自卫/支援干扰吊舱，含距离/速度门拖引与对圆锥扫描的角度欺骗。"
+    },
+    {
+      "id": "an_alq-161", "name_en": "AN/ALQ-161A", "name_zh": "AN/ALQ-161 防御电子对抗",
+      "ew_type": "jammer", "country": "美国", "platform": "B-1B",
+      "broadband": true, "bands": ["UHF", "L", "S", "C", "X", "Ku"],
+      "techniques": ["barrage_noise", "spot_noise", "rgpo"],
+      "source": "open-source/Wikipedia",
+      "note": "轰炸机综合防御电子对抗系统。"
+    },
+    {
+      "id": "saab_arexis", "name_en": "Saab Arexis", "name_zh": "萨博 Arexis 电子战",
+      "ew_type": "jammer", "country": "瑞典", "platform": "Gripen / 吊舱",
+      "broadband": false, "bands": ["S", "C", "X", "Ku", "E", "F", "G", "H", "I", "J"],
+      "techniques": ["barrage_noise", "false_targets_drfm", "rgpo", "rgpi", "vgpo", "cross_eye", "cross_pol"],
+      "source": "open-source/Saab brief",
+      "note": "GaN AESA + DRFM + 多孔径，宣称具交叉眼/角度欺骗能力，针对单脉冲。"
+    },
+    {
+      "id": "krasukha-4", "name_en": "Krasukha-4 (1RL257)", "name_zh": "克拉苏哈-4",
+      "ew_type": "jammer", "country": "俄罗斯", "platform": "地面机动",
+      "broadband": false, "bands": ["C", "X", "Ku", "G", "H", "I", "J"],
+      "techniques": ["barrage_noise", "false_targets_drfm"],
+      "source": "open-source/Wikipedia",
+      "note": "地面大功率EW，针对机载/预警/SAR雷达与卫星，X波段为主。"
+    },
+    {
+      "id": "khibiny", "name_en": "Khibiny (L-175V)", "name_zh": "希比内",
+      "ew_type": "jammer", "country": "俄罗斯", "platform": "Su-34/Su-30",
+      "broadband": false, "bands": ["S", "C", "X", "Ku"],
+      "techniques": ["barrage_noise", "rgpo", "vgpo", "false_targets_drfm"],
+      "source": "open-source/Wikipedia",
+      "note": "机载综合电子对抗吊舱，自卫为主。"
+    },
+    {
+      "id": "an_ale-50", "name_en": "AN/ALE-50", "name_zh": "AN/ALE-50 拖曳诱饵",
+      "ew_type": "decoy", "country": "美国", "platform": "多型战术机",
+      "broadband": true, "bands": ["S", "C", "X", "Ku"],
+      "techniques": ["decoy_towed"],
+      "source": "open-source/Wikipedia",
+      "note": "拖曳式雷达诱饵，诱偏末段跟踪/导弹。"
+    },
+    {
+      "id": "an_ale-55", "name_en": "AN/ALE-55 FOTD", "name_zh": "AN/ALE-55 光纤拖曳诱饵",
+      "ew_type": "decoy", "country": "美国", "platform": "F/A-18E/F",
+      "broadband": false, "bands": ["S", "C", "X", "Ku"],
+      "techniques": ["decoy_towed"],
+      "source": "open-source/BAE brief",
+      "note": "光纤拖曳诱饵，可配合机载干扰机转发。"
+    },
+    {
+      "id": "an_ale-47", "name_en": "AN/ALE-47", "name_zh": "AN/ALE-47 投放器",
+      "ew_type": "decoy", "country": "美国", "platform": "多型机",
+      "broadband": true, "bands": ["S", "C", "X", "Ku"],
+      "techniques": ["chaff"],
+      "source": "open-source/Wikipedia",
+      "note": "对抗投放系统，可撒布箔条/红外诱饵。"
+    },
+    {
+      "id": "agm-88_harm", "name_en": "AGM-88 HARM", "name_zh": "AGM-88 高速反辐射导弹",
+      "ew_type": "arm", "country": "美国", "platform": "多型战术机",
+      "broadband": false, "bands": ["C", "X", "Ku", "E", "F", "G", "H", "I", "J"],
+      "techniques": [], "suppresses_purpose": ["fire_control", "SAM_guidance", "acquisition", "GCI", "search"],
+      "source": "open-source/Wikipedia",
+      "note": "反辐射导弹，对辐射中的SAM/火控/警戒雷达硬摧毁(SEAD)。"
+    },
+    {
+      "id": "agm-88e_aargm", "name_en": "AGM-88E AARGM", "name_zh": "AGM-88E 先进反辐射导弹",
+      "ew_type": "arm", "country": "美国", "platform": "多型战术机",
+      "broadband": false, "bands": ["C", "X", "Ku", "E", "F", "G", "H", "I", "J"],
+      "techniques": [], "suppresses_purpose": ["fire_control", "SAM_guidance", "acquisition", "GCI", "search"],
+      "source": "open-source/Wikipedia",
+      "note": "增加毫米波末制导与抗关机能力的反辐射导弹。"
+    },
+    {
+      "id": "kh-31p", "name_en": "Kh-31P", "name_zh": "Kh-31P 反辐射导弹",
+      "ew_type": "arm", "country": "俄罗斯", "platform": "多型战术机",
+      "broadband": false, "bands": ["C", "X", "Ku", "G", "H", "I", "J"],
+      "techniques": [], "suppresses_purpose": ["fire_control", "SAM_guidance", "acquisition"],
+      "source": "open-source/Wikipedia",
+      "note": "超声速反辐射导弹。"
+    },
+    {
+      "id": "an_alr-67", "name_en": "AN/ALR-67", "name_zh": "AN/ALR-67 雷达告警接收机",
+      "ew_type": "rwr", "country": "美国", "platform": "F/A-18",
+      "broadband": true, "bands": ["UHF", "L", "S", "C", "X", "Ku"],
+      "techniques": [],
+      "source": "open-source/Wikipedia",
+      "note": "雷达告警接收机：截获/识别威胁辐射，提供威胁告警(支撑识别，非干扰)。"
+    },
+    {
+      "id": "an_alr-56", "name_en": "AN/ALR-56", "name_zh": "AN/ALR-56 雷达告警接收机",
+      "ew_type": "rwr", "country": "美国", "platform": "F-15",
+      "broadband": true, "bands": ["L", "S", "C", "X", "Ku"],
+      "techniques": [],
+      "source": "open-source/Wikipedia",
+      "note": "雷达告警接收机。"
+    }
+  ]
+}

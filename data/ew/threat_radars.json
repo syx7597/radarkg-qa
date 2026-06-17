@@ -1,0 +1,2266 @@
+{
+ "_meta": {
+  "version": "v2",
+  "date": "2026-06-11",
+  "scope": "Adversary air-defense (SAM/IADS) threat radars — the realistic *targets* of radar countermeasures. Profiles curated from open-source references (Wikipedia, CSIS Missile Threat). tier='reference' (open-source). Batch: S-300/S-400/S-200/Buk/Tor/Pantsir/Tunguska (RU) + HQ-9 (CN) + legacy VHF EW radars.",
+  "sources_global": [
+   "https://en.wikipedia.org/wiki/S-300_missile_system",
+   "https://en.wikipedia.org/wiki/S-400_missile_system",
+   "https://missilethreat.csis.org/",
+   "https://www.ausairpower.net/APA-Acquisition-GCI.html (Air Power Australia / Carlo Kopp 技术报告，频段/参数)"
+  ]
+ },
+ "radars": [
+  {
+   "name": "36D6 Tin Shield",
+   "aliases": [
+    "Tin Shield",
+    "36D6",
+    "ST-68U",
+    "5N59",
+    "锡盾"
+   ],
+   "system": "S-300P",
+   "country": "俄罗斯/苏联",
+   "role": "目标截获/警戒雷达(可探低空小目标)",
+   "purpose": [
+    "acquisition",
+    "search"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "S"
+   ],
+   "frequency_GHz": 3.0,
+   "range_km": 360,
+   "sources": [
+    "https://en.wikipedia.org/wiki/S-300_missile_system",
+    "https://www.ausairpower.net/APA-Acquisition-GCI.html"
+   ]
+  },
+  {
+   "name": "64N6 Big Bird",
+   "aliases": [
+    "Big Bird",
+    "64N6",
+    "64N6E",
+    "5N64S",
+    "大鸟"
+   ],
+   "system": "S-300PM",
+   "country": "俄罗斯",
+   "role": "团级远程警戒/截获雷达(跟踪达300批；孔径比 SPY-1 大30%)",
+   "purpose": [
+    "acquisition",
+    "search",
+    "early_warning"
+   ],
+   "tracking_method": "none",
+   "scan_type": "phased",
+   "bands": [
+    "S"
+   ],
+   "frequency_GHz": 2.0,
+   "range_km": 300,
+   "sources": [
+    "https://en.wikipedia.org/wiki/S-300_missile_system",
+    "https://www.ausairpower.net/APA-Acquisition-GCI.html"
+   ]
+  },
+  {
+   "name": "76N6 Clam Shell",
+   "aliases": [
+    "Clam Shell",
+    "76N6",
+    "5N66",
+    "蛤壳"
+   ],
+   "system": "S-300P",
+   "country": "俄罗斯",
+   "role": "低空补盲探测雷达(连续波，桅杆架高)",
+   "purpose": [
+    "acquisition",
+    "search"
+   ],
+   "tracking_method": "cw_illuminator",
+   "bands": [
+    "S"
+   ],
+   "frequency_GHz": 3.0,
+   "range_km": 120,
+   "sources": [
+    "https://en.wikipedia.org/wiki/S-300_missile_system",
+    "https://www.ausairpower.net/APA-Acquisition-GCI.html"
+   ]
+  },
+  {
+   "name": "96L6 Cheese Board",
+   "aliases": [
+    "Cheese Board",
+    "96L6",
+    "96L6E",
+    "奶酪板"
+   ],
+   "system": "S-300PMU / S-400",
+   "country": "俄罗斯",
+   "role": "全高度截获雷达(相控阵)",
+   "purpose": [
+    "acquisition",
+    "search"
+   ],
+   "tracking_method": "none",
+   "scan_type": "phased",
+   "freq_agile": true,
+   "range_km": 300,
+   "sources": [
+    "https://en.wikipedia.org/wiki/S-300_missile_system"
+   ]
+  },
+  {
+   "name": "30N6 Flap Lid / Tombstone",
+   "aliases": [
+    "Flap Lid",
+    "Tomb Stone",
+    "Tombstone",
+    "30N6",
+    "30N6E",
+    "30N6E2",
+    "S-300 制导雷达",
+    "墓碑"
+   ],
+   "system": "S-300P / S-300PMU",
+   "country": "俄罗斯",
+   "role": "S-300 相控阵跟踪与制导雷达(火控)",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "track"
+   ],
+   "tracking_method": "monopulse",
+   "scan_type": "phased",
+   "freq_agile": true,
+   "bands": [
+    "I",
+    "J"
+   ],
+   "range_km": 200,
+   "sources": [
+    "https://en.wikipedia.org/wiki/S-300_missile_system",
+    "https://missilethreat.csis.org/defsys/s-300/"
+   ]
+  },
+  {
+   "name": "9S15 Bill Board",
+   "aliases": [
+    "Bill Board",
+    "9S15",
+    "Obzor-3",
+    "广告牌"
+   ],
+   "system": "S-300V",
+   "country": "俄罗斯",
+   "role": "S-300V 全向警戒雷达",
+   "purpose": [
+    "search",
+    "early_warning"
+   ],
+   "tracking_method": "none",
+   "scan_type": "phased",
+   "bands": [
+    "F"
+   ],
+   "range_km": 250,
+   "sources": [
+    "https://en.wikipedia.org/wiki/S-300_missile_system"
+   ]
+  },
+  {
+   "name": "9S19 High Screen",
+   "aliases": [
+    "High Screen",
+    "9S19",
+    "Imbir",
+    "高屏"
+   ],
+   "system": "S-300V",
+   "country": "俄罗斯",
+   "role": "S-300V 扇区监视/跟踪雷达(无源相控阵，抗弹道)",
+   "purpose": [
+    "acquisition",
+    "track"
+   ],
+   "tracking_method": "TWS",
+   "scan_type": "phased",
+   "bands": [
+    "X"
+   ],
+   "range_km": 250,
+   "sources": [
+    "https://en.wikipedia.org/wiki/S-300_missile_system",
+    "https://www.ausairpower.net/APA-Acquisition-GCI.html"
+   ]
+  },
+  {
+   "name": "9S32 Grill Pan",
+   "aliases": [
+    "Grill Pan",
+    "9S32",
+    "9S32-1",
+    "烤盘"
+   ],
+   "system": "S-300V",
+   "country": "俄罗斯",
+   "role": "S-300V 多通道导弹制导雷达(火控)",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "track"
+   ],
+   "tracking_method": "monopulse",
+   "scan_type": "phased",
+   "freq_agile": true,
+   "range_km": 150,
+   "sources": [
+    "https://en.wikipedia.org/wiki/S-300_missile_system"
+   ]
+  },
+  {
+   "name": "3R41 Volna Top Dome",
+   "aliases": [
+    "Top Dome",
+    "3R41",
+    "Volna",
+    "顶罩"
+   ],
+   "system": "S-300F (舰载)",
+   "country": "俄罗斯",
+   "role": "S-300F 舰载目标跟踪与制导雷达",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "track"
+   ],
+   "tracking_method": "monopulse",
+   "bands": [
+    "I",
+    "J"
+   ],
+   "range_km": 100,
+   "sources": [
+    "https://en.wikipedia.org/wiki/S-300_missile_system"
+   ]
+  },
+  {
+   "name": "91N6 Big Bird (S-400)",
+   "aliases": [
+    "91N6",
+    "91N6E",
+    "Big Bird S-400"
+   ],
+   "system": "S-400",
+   "country": "俄罗斯",
+   "role": "S-400 远程警戒/目标指示雷达(双面透射式无源相控阵，脉间捷变跳频)",
+   "purpose": [
+    "acquisition",
+    "search",
+    "early_warning"
+   ],
+   "tracking_method": "none",
+   "scan_type": "phased",
+   "freq_agile": true,
+   "bands": [
+    "S"
+   ],
+   "range_km": 340,
+   "sources": [
+    "https://en.wikipedia.org/wiki/S-400_missile_system",
+    "https://www.ausairpower.net/APA-S-400-Triumf.html"
+   ]
+  },
+  {
+   "name": "92N6 Grave Stone",
+   "aliases": [
+    "Grave Stone",
+    "Gravestone",
+    "92N6",
+    "92N6E",
+    "S-400 制导雷达",
+    "墓石"
+   ],
+   "system": "S-400",
+   "country": "俄罗斯",
+   "role": "S-400 多功能跟踪/制导雷达(火控，TWS跟100批、精跟6批)",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "track"
+   ],
+   "tracking_method": "monopulse",
+   "scan_type": "phased",
+   "freq_agile": true,
+   "bands": [
+    "X"
+   ],
+   "range_km": 250,
+   "sources": [
+    "https://en.wikipedia.org/wiki/S-400_missile_system",
+    "https://www.ausairpower.net/APA-S-400-Triumf.html"
+   ]
+  },
+  {
+   "name": "P-37 Bar Lock",
+   "aliases": [
+    "Bar Lock",
+    "P-37",
+    "P-35",
+    "Big Bar",
+    "栏锁"
+   ],
+   "system": "IADS 警戒/引导 (GCI)",
+   "country": "俄罗斯/苏联",
+   "role": "S 波段对空警戒/引导雷达(GCI)",
+   "purpose": [
+    "search",
+    "GCI",
+    "acquisition"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "S"
+   ],
+   "frequency_GHz": 3.1,
+   "range_km": 350,
+   "sources": [
+    "https://www.ausairpower.net/APA-Acquisition-GCI.html"
+   ]
+  },
+  {
+   "name": "P-40 Long Track",
+   "aliases": [
+    "Long Track",
+    "P-40",
+    "1S12",
+    "长轨"
+   ],
+   "system": "IADS 截获 (常配 SA-4/SA-6/SA-8)",
+   "country": "俄罗斯/苏联",
+   "role": "S 波段远程机动早期预警/目标截获雷达",
+   "purpose": [
+    "acquisition",
+    "search",
+    "early_warning"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "E"
+   ],
+   "frequency_GHz": 2.6,
+   "range_km": 167,
+   "sources": [
+    "https://www.ausairpower.net/APA-Acquisition-GCI.html",
+    "Worldwide Equipment Guide Vol.2 (DTIC AD1117055)"
+   ]
+  },
+  {
+   "name": "Gamma-S1E (64L6E)",
+   "aliases": [
+    "Gamma-S1E",
+    "Gamma DE",
+    "64L6E",
+    "伽马"
+   ],
+   "system": "S-400 / IADS 配属",
+   "country": "俄罗斯",
+   "role": "L 波段机动三坐标抗隐身警戒雷达",
+   "purpose": [
+    "search",
+    "early_warning",
+    "acquisition"
+   ],
+   "tracking_method": "none",
+   "scan_type": "phased",
+   "bands": [
+    "L"
+   ],
+   "range_km": 300,
+   "sources": [
+    "https://www.ausairpower.net/APA-S-400-Triumf.html",
+    "https://www.ausairpower.net/APA-Acquisition-GCI.html"
+   ]
+  },
+  {
+   "name": "1L119 Nebo-SVU",
+   "aliases": [
+    "Nebo-SVU",
+    "1L119",
+    "Nebo SVU",
+    "天空-SVU"
+   ],
+   "system": "IADS 预警 (抗隐身)",
+   "country": "俄罗斯",
+   "role": "米波(VHF)有源相控阵抗隐身警戒雷达",
+   "purpose": [
+    "early_warning",
+    "search",
+    "acquisition"
+   ],
+   "tracking_method": "none",
+   "scan_type": "phased",
+   "bands": [
+    "VHF"
+   ],
+   "range_km": 400,
+   "sources": [
+    "https://www.ausairpower.net/APA-S-400-Triumf.html"
+   ]
+  },
+  {
+   "name": "Nebo-M (RLM-M)",
+   "aliases": [
+    "Nebo-M",
+    "Nebo",
+    "RLM-M",
+    "天空-M"
+   ],
+   "system": "S-400 配属",
+   "country": "俄罗斯",
+   "role": "米波机动抗隐身警戒雷达",
+   "purpose": [
+    "search",
+    "early_warning"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "VHF"
+   ],
+   "range_km": 400,
+   "sources": [
+    "https://en.wikipedia.org/wiki/S-400_missile_system"
+   ]
+  },
+  {
+   "name": "Protivnik-GE",
+   "aliases": [
+    "Protivnik-GE",
+    "59N6",
+    "Protivnik"
+   ],
+   "system": "S-400 配属",
+   "country": "俄罗斯",
+   "role": "UHF 抗隐身远程探测雷达",
+   "purpose": [
+    "search",
+    "early_warning",
+    "acquisition"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "UHF"
+   ],
+   "range_km": 400,
+   "sources": [
+    "https://en.wikipedia.org/wiki/S-400_missile_system"
+   ]
+  },
+  {
+   "name": "5N62 Square Pair",
+   "aliases": [
+    "Square Pair",
+    "5N62",
+    "方对"
+   ],
+   "system": "S-200 (SA-5)",
+   "country": "俄罗斯/苏联",
+   "role": "S-200 连续波照射/制导雷达(远程半主动)",
+   "purpose": [
+    "SAM_guidance",
+    "fire_control"
+   ],
+   "tracking_method": "cw_illuminator",
+   "bands": [
+    "H"
+   ],
+   "frequency_GHz": 6.62,
+   "range_km": 300,
+   "sources": [
+    "https://en.wikipedia.org/wiki/S-200_missile_system",
+    "Worldwide Equipment Guide Vol.2 (DTIC AD1117055)"
+   ]
+  },
+  {
+   "name": "P-14 Tall King",
+   "aliases": [
+    "Tall King",
+    "P-14",
+    "5N84A",
+    "Oborona",
+    "高王"
+   ],
+   "system": "S-200/IADS 预警",
+   "country": "俄罗斯/苏联",
+   "role": "米波远程对空警戒雷达",
+   "purpose": [
+    "early_warning",
+    "search"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "VHF"
+   ],
+   "range_km": 600,
+   "sources": [
+    "https://en.wikipedia.org/wiki/P-14_radar"
+   ]
+  },
+  {
+   "name": "9S18 Snow Drift / Tube Arm",
+   "aliases": [
+    "Snow Drift",
+    "Tube Arm",
+    "9S18",
+    "9S18M1",
+    "雪丘"
+   ],
+   "system": "Buk (SA-11/17)",
+   "country": "俄罗斯/苏联",
+   "role": "Buk 目标截获雷达(3D)",
+   "purpose": [
+    "acquisition",
+    "search"
+   ],
+   "tracking_method": "none",
+   "scan_type": "sector",
+   "bands": [
+    "S"
+   ],
+   "range_km": 85,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Buk_missile_system"
+   ]
+  },
+  {
+   "name": "9S35 Fire Dome",
+   "aliases": [
+    "Fire Dome",
+    "9S35",
+    "9S35M1",
+    "火罩"
+   ],
+   "system": "Buk (SA-11/17)",
+   "country": "俄罗斯/苏联",
+   "role": "Buk 跟踪/照射制导雷达(半主动，H/I 波段 6-10GHz)",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "track"
+   ],
+   "tracking_method": "cw_illuminator",
+   "bands": [
+    "H",
+    "I"
+   ],
+   "frequency_GHz": 8.0,
+   "range_km": 85,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Buk_missile_system",
+    "Worldwide Equipment Guide Vol.2 (DTIC AD1117055)"
+   ]
+  },
+  {
+   "name": "9S36 (Buk-M2)",
+   "aliases": [
+    "9S36",
+    "9S36-1"
+   ],
+   "system": "Buk-M2 (SA-17)",
+   "country": "俄罗斯",
+   "role": "Buk-M2 升降臂火控/截获雷达(相控阵)",
+   "purpose": [
+    "fire_control",
+    "acquisition",
+    "track"
+   ],
+   "tracking_method": "monopulse",
+   "scan_type": "phased",
+   "bands": [
+    "H",
+    "I"
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Buk_missile_system"
+   ]
+  },
+  {
+   "name": "Tor 目标探测雷达",
+   "aliases": [
+    "Tor TAR",
+    "Tor 探测",
+    "SCRUM HALF",
+    "9M330 acquisition",
+    "SA-15 search"
+   ],
+   "system": "Tor (SA-15)",
+   "country": "俄罗斯",
+   "role": "Tor 弹车自带目标探测雷达(全向)",
+   "purpose": [
+    "acquisition",
+    "search"
+   ],
+   "tracking_method": "none",
+   "scan_type": "phased",
+   "bands": [
+    "G",
+    "H"
+   ],
+   "range_km": 25,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tor_missile_system"
+   ]
+  },
+  {
+   "name": "Tor 制导雷达",
+   "aliases": [
+    "Tor engagement",
+    "Tor 制导",
+    "SA-15 tracking"
+   ],
+   "system": "Tor (SA-15)",
+   "country": "俄罗斯",
+   "role": "Tor 弹车自带跟踪/制导雷达(相控阵)",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "track"
+   ],
+   "tracking_method": "monopulse",
+   "scan_type": "phased",
+   "bands": [
+    "Ku"
+   ],
+   "range_km": 20,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tor_missile_system"
+   ]
+  },
+  {
+   "name": "Pantsir 1RS1-1E 探测雷达",
+   "aliases": [
+    "1RS1-1E",
+    "Pantsir acquisition",
+    "铠甲探测"
+   ],
+   "system": "Pantsir-S1 (SA-22)",
+   "country": "俄罗斯",
+   "role": "铠甲-S1 目标截获雷达(UHF 无源相控阵)",
+   "purpose": [
+    "acquisition",
+    "search"
+   ],
+   "tracking_method": "none",
+   "scan_type": "phased",
+   "bands": [
+    "UHF"
+   ],
+   "range_km": 45,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Pantsir_missile_system"
+   ]
+  },
+  {
+   "name": "Pantsir 1RS2-1E 制导雷达",
+   "aliases": [
+    "1RS2-1E",
+    "Pantsir tracking",
+    "铠甲制导"
+   ],
+   "system": "Pantsir-S1 (SA-22)",
+   "country": "俄罗斯",
+   "role": "铠甲-S1 跟踪/制导雷达(毫米波 EHF 无源相控阵)",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "track"
+   ],
+   "tracking_method": "monopulse",
+   "scan_type": "phased",
+   "bands": [
+    "Ka"
+   ],
+   "range_km": 28,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Pantsir_missile_system"
+   ]
+  },
+  {
+   "name": "1RL144 Hot Shot",
+   "aliases": [
+    "Hot Shot",
+    "1RL144",
+    "1RL144M",
+    "Tunguska radar"
+   ],
+   "system": "Tunguska (SA-19)",
+   "country": "俄罗斯",
+   "role": "通古斯卡 截获(E,2-3GHz)/单脉冲跟踪(J,10-20GHz)雷达",
+   "purpose": [
+    "acquisition",
+    "fire_control",
+    "track"
+   ],
+   "tracking_method": "monopulse",
+   "bands": [
+    "E",
+    "J"
+   ],
+   "frequency_GHz": 15.0,
+   "range_km": 18,
+   "sources": [
+    "https://en.wikipedia.org/wiki/9K22_Tunguska",
+    "Worldwide Equipment Guide Vol.2 (DTIC AD1117055)"
+   ]
+  },
+  {
+   "name": "HT-233",
+   "aliases": [
+    "HT-233",
+    "HQ-9 制导雷达",
+    "Type 233"
+   ],
+   "system": "HQ-9 (红旗-9)",
+   "country": "中国",
+   "role": "HQ-9 目标截获/火控雷达(C 波段相控阵)",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "acquisition",
+    "track"
+   ],
+   "tracking_method": "monopulse",
+   "scan_type": "phased",
+   "freq_agile": true,
+   "bands": [
+    "C"
+   ],
+   "range_km": 300,
+   "sources": [
+    "https://en.wikipedia.org/wiki/HQ-9"
+   ]
+  },
+  {
+   "name": "Type 305A",
+   "aliases": [
+    "Type 305A",
+    "305A AESA"
+   ],
+   "system": "HQ-9 / IADS",
+   "country": "中国",
+   "role": "有源相控阵搜索/截获雷达",
+   "purpose": [
+    "acquisition",
+    "search"
+   ],
+   "tracking_method": "none",
+   "scan_type": "phased",
+   "freq_agile": true,
+   "range_km": 300,
+   "sources": [
+    "https://en.wikipedia.org/wiki/HQ-9"
+   ]
+  },
+  {
+   "name": "Type 120 低空雷达",
+   "aliases": [
+    "Type 120",
+    "低空搜索雷达"
+   ],
+   "system": "HQ-9 / IADS",
+   "country": "中国",
+   "role": "低空补盲探测雷达",
+   "purpose": [
+    "acquisition",
+    "search"
+   ],
+   "tracking_method": "none",
+   "sources": [
+    "https://en.wikipedia.org/wiki/HQ-9"
+   ]
+  },
+  {
+   "name": "YLC-20 无源雷达",
+   "aliases": [
+    "YLC-20",
+    "passive radar"
+   ],
+   "system": "HQ-9 / IADS",
+   "country": "中国",
+   "role": "无源探测雷达(抗隐身/反辐射)",
+   "purpose": [
+    "search",
+    "early_warning"
+   ],
+   "tracking_method": "none",
+   "lpi": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/HQ-9"
+   ]
+  },
+  {
+   "name": "P-18 Spoon Rest",
+   "aliases": [
+    "Spoon Rest",
+    "P-18",
+    "1RL131",
+    "勺架"
+   ],
+   "system": "IADS 预警 (常配 SA-2/SA-3)",
+   "country": "俄罗斯/苏联",
+   "role": "米波对空警戒/目标指示雷达(抗隐身)",
+   "purpose": [
+    "early_warning",
+    "search",
+    "acquisition"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "A"
+   ],
+   "range_km": 250,
+   "sources": [
+    "https://en.wikipedia.org/wiki/P-18_radar"
+   ]
+  },
+  {
+   "name": "AN/MPQ-53 Patriot",
+   "aliases": [
+    "AN/MPQ-53",
+    "Patriot PAC-2 radar",
+    "爱国者 PAC-2 雷达"
+   ],
+   "system": "MIM-104 Patriot (PAC-2)",
+   "country": "美国",
+   "role": "爱国者多功能相控阵雷达(搜索/跟踪/制导 TVM)",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "track",
+    "acquisition",
+    "search"
+   ],
+   "tracking_method": "monopulse",
+   "scan_type": "phased",
+   "bands": [
+    "G"
+   ],
+   "range_km": 170,
+   "sources": [
+    "https://en.wikipedia.org/wiki/MIM-104_Patriot"
+   ]
+  },
+  {
+   "name": "AN/MPQ-65A Patriot AESA",
+   "aliases": [
+    "AN/MPQ-65A",
+    "Patriot AESA radar",
+    "爱国者 AESA"
+   ],
+   "system": "MIM-104 Patriot (PAC-3)",
+   "country": "美国",
+   "role": "爱国者新型 GaN AESA 多功能雷达(360°)",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "track",
+    "acquisition",
+    "search"
+   ],
+   "tracking_method": "monopulse",
+   "scan_type": "phased",
+   "freq_agile": true,
+   "bands": [
+    "G"
+   ],
+   "range_km": 170,
+   "sources": [
+    "https://en.wikipedia.org/wiki/MIM-104_Patriot"
+   ]
+  },
+  {
+   "name": "AN/MPQ-50 PAR (Hawk)",
+   "aliases": [
+    "AN/MPQ-50",
+    "Hawk PAR",
+    "Pulse Acquisition Radar"
+   ],
+   "system": "MIM-23 Hawk",
+   "country": "美国",
+   "role": "霍克 远程高空脉冲搜索雷达",
+   "purpose": [
+    "acquisition",
+    "search"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "UHF"
+   ],
+   "range_km": 100,
+   "sources": [
+    "https://en.wikipedia.org/wiki/MIM-23_Hawk"
+   ]
+  },
+  {
+   "name": "AN/MPQ-55 CWAR (Hawk)",
+   "aliases": [
+    "AN/MPQ-55",
+    "AN/MPQ-62",
+    "Hawk CWAR"
+   ],
+   "system": "MIM-23 Hawk",
+   "country": "美国",
+   "role": "霍克 连续波低空搜索多普勒雷达",
+   "purpose": [
+    "acquisition",
+    "search"
+   ],
+   "tracking_method": "cw_illuminator",
+   "bands": [
+    "X"
+   ],
+   "range_km": 70,
+   "sources": [
+    "https://en.wikipedia.org/wiki/MIM-23_Hawk"
+   ]
+  },
+  {
+   "name": "AN/MPQ-46 HPIR (Hawk)",
+   "aliases": [
+    "AN/MPQ-46",
+    "AN/MPQ-57",
+    "Hawk HPIR",
+    "High Power Illuminator"
+   ],
+   "system": "MIM-23 Hawk",
+   "country": "美国",
+   "role": "霍克 高功率照射/跟踪制导雷达(半主动)",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "track"
+   ],
+   "tracking_method": "cw_illuminator",
+   "bands": [
+    "J"
+   ],
+   "range_km": 70,
+   "sources": [
+    "https://en.wikipedia.org/wiki/MIM-23_Hawk"
+   ]
+  },
+  {
+   "name": "Arabel (SAMP/T)",
+   "aliases": [
+    "Arabel",
+    "SAMP/T radar",
+    "Aster 制导雷达"
+   ],
+   "system": "SAMP/T (Aster 30)",
+   "country": "法国/欧洲",
+   "role": "SAMP/T 多功能火控雷达(X 波段相控阵)",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "track",
+    "acquisition"
+   ],
+   "tracking_method": "monopulse",
+   "scan_type": "phased",
+   "freq_agile": true,
+   "bands": [
+    "X"
+   ],
+   "range_km": 100,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Aster_(missile_family)"
+   ]
+  },
+  {
+   "name": "Ground Master GM400",
+   "aliases": [
+    "GM400",
+    "Ground Master 400",
+    "Thales GM400"
+   ],
+   "system": "SAMP/T / IADS",
+   "country": "法国/欧洲",
+   "role": "远程 3D AESA 警戒雷达",
+   "purpose": [
+    "search",
+    "early_warning",
+    "acquisition"
+   ],
+   "tracking_method": "none",
+   "scan_type": "phased",
+   "freq_agile": true,
+   "bands": [
+    "S"
+   ],
+   "range_km": 400,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ground_Master_400"
+   ]
+  },
+  {
+   "name": "AN/SPY-1 (Aegis)",
+   "aliases": [
+    "AN/SPY-1",
+    "SPY-1",
+    "Aegis radar",
+    "宙斯盾雷达"
+   ],
+   "system": "Aegis (SM-2/SM-6)",
+   "country": "美国",
+   "role": "宙斯盾舰载多功能相控阵雷达(搜索/跟踪/制导)",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "track",
+    "search",
+    "acquisition"
+   ],
+   "tracking_method": "monopulse",
+   "scan_type": "phased",
+   "bands": [
+    "S"
+   ],
+   "range_km": 320,
+   "sources": [
+    "https://en.wikipedia.org/wiki/AN/SPY-1"
+   ]
+  },
+  {
+   "name": "EL/M-2084 MMR",
+   "aliases": [
+    "EL/M-2084",
+    "MMR",
+    "Iron Dome radar",
+    "铁穹雷达"
+   ],
+   "system": "Iron Dome / David's Sling",
+   "country": "以色列",
+   "role": "多任务 S 波段 AESA 雷达(搜索+火控)",
+   "purpose": [
+    "fire_control",
+    "acquisition",
+    "search",
+    "track"
+   ],
+   "tracking_method": "monopulse",
+   "scan_type": "phased",
+   "freq_agile": true,
+   "bands": [
+    "S"
+   ],
+   "range_km": 100,
+   "sources": [
+    "https://en.wikipedia.org/wiki/EL/M-2084"
+   ]
+  },
+  {
+   "name": "EL/M-2080 Green Pine",
+   "aliases": [
+    "EL/M-2080",
+    "Green Pine",
+    "绿松"
+   ],
+   "system": "Arrow (反导)",
+   "country": "以色列",
+   "role": "L 波段 AESA 远程预警/火控雷达(反导)",
+   "purpose": [
+    "early_warning",
+    "fire_control",
+    "track",
+    "acquisition"
+   ],
+   "tracking_method": "monopulse",
+   "scan_type": "phased",
+   "freq_agile": true,
+   "bands": [
+    "L"
+   ],
+   "range_km": 500,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Green_Pine_radar"
+   ]
+  },
+  {
+   "name": "9K33 Osa Land Roll",
+   "aliases": [
+    "Land Roll",
+    "9K33",
+    "Osa",
+    "SA-8 radar",
+    "黄蜂"
+   ],
+   "system": "9K33 Osa (SA-8)",
+   "country": "俄罗斯/苏联",
+   "role": "黄蜂 弹车自带搜索(H,6-8GHz)/单脉冲火控(J,14.2-14.8GHz)/制导(I)雷达",
+   "purpose": [
+    "acquisition",
+    "fire_control",
+    "SAM_guidance",
+    "track"
+   ],
+   "tracking_method": "monopulse",
+   "bands": [
+    "H",
+    "J",
+    "I"
+   ],
+   "frequency_GHz": 14.5,
+   "range_km": 30,
+   "sources": [
+    "https://en.wikipedia.org/wiki/9K33_Osa",
+    "Worldwide Equipment Guide Vol.2 (DTIC AD1117055)"
+   ]
+  },
+  {
+   "name": "50N6 (S-350)",
+   "aliases": [
+    "50N6",
+    "50N6E",
+    "S-350 制导雷达",
+    "Vityaz radar"
+   ],
+   "system": "S-350 Vityaz",
+   "country": "俄罗斯",
+   "role": "S-350 多功能 AESA 火控雷达",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "track",
+    "acquisition"
+   ],
+   "tracking_method": "monopulse",
+   "scan_type": "phased",
+   "freq_agile": true,
+   "bands": [
+    "C"
+   ],
+   "range_km": 150,
+   "sources": [
+    "https://en.wikipedia.org/wiki/S-350E_Vityaz"
+   ]
+  },
+  {
+   "name": "HQ-16 制导雷达",
+   "aliases": [
+    "HQ-16 radar",
+    "红旗-16 雷达",
+    "LY-80 radar"
+   ],
+   "system": "HQ-16 (红旗-16)",
+   "country": "中国",
+   "role": "HQ-16 中程 SAM 搜索/照射制导雷达(半主动)",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "acquisition",
+    "track"
+   ],
+   "tracking_method": "cw_illuminator",
+   "bands": [
+    "S"
+   ],
+   "range_km": 140,
+   "sources": [
+    "https://en.wikipedia.org/wiki/HQ-16"
+   ]
+  },
+  {
+   "name": "HQ-7 制导雷达",
+   "aliases": [
+    "HQ-7 radar",
+    "红旗-7 雷达",
+    "FM-90 radar"
+   ],
+   "system": "HQ-7 (红旗-7)",
+   "country": "中国",
+   "role": "HQ-7 近程 SAM 跟踪/制导雷达",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "track"
+   ],
+   "tracking_method": "monopulse",
+   "bands": [
+    "Ku"
+   ],
+   "range_km": 17,
+   "sources": [
+    "https://en.wikipedia.org/wiki/HQ-7"
+   ]
+  },
+  {
+   "name": "JY-27 (抗隐身)",
+   "aliases": [
+    "JY-27",
+    "JY-27A",
+    "Skywatch",
+    "对空情报雷达"
+   ],
+   "system": "IADS 预警 (中国)",
+   "country": "中国",
+   "role": "米波远程对空情报/抗隐身雷达",
+   "purpose": [
+    "early_warning",
+    "search",
+    "acquisition"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "VHF"
+   ],
+   "range_km": 500,
+   "sources": [
+    "https://en.wikipedia.org/wiki/JY-27"
+   ]
+  },
+  {
+   "name": "1S32 Pat Hand",
+   "aliases": [
+    "Pat Hand",
+    "1S32",
+    "SA-4 radar",
+    "拍手"
+   ],
+   "system": "2K11 Krug (SA-4)",
+   "country": "俄罗斯/苏联",
+   "role": "SA-4 跟踪/制导雷达",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "track"
+   ],
+   "tracking_method": "monopulse",
+   "bands": [
+    "H"
+   ],
+   "range_km": 130,
+   "sources": [
+    "https://en.wikipedia.org/wiki/2K11_Krug"
+   ]
+  },
+  {
+   "name": "P-19 Flat Face B",
+   "aliases": [
+    "Flat Face B",
+    "P-19",
+    "1RL134",
+    "扁脸B"
+   ],
+   "system": "IADS 截获 (常配 SA-3)",
+   "country": "俄罗斯/苏联",
+   "role": "UHF 两坐标低空截获/目标指示雷达",
+   "purpose": [
+    "acquisition",
+    "search"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "UHF"
+   ],
+   "range_km": 160,
+   "sources": [
+    "https://en.wikipedia.org/wiki/P-19_radar"
+   ]
+  },
+  {
+   "name": "PRV-11 Side Net",
+   "aliases": [
+    "Side Net",
+    "PRV-11",
+    "侧网"
+   ],
+   "system": "IADS 测高 (配 SA-2/3/5)",
+   "country": "俄罗斯/苏联",
+   "role": "E 波段测高雷达",
+   "purpose": [
+    "acquisition",
+    "track"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "E"
+   ],
+   "range_km": 180,
+   "sources": [
+    "https://en.wikipedia.org/wiki/PRV-11"
+   ]
+  },
+  {
+   "name": "1L13 Nebo-SV",
+   "aliases": [
+    "Nebo-SV",
+    "1L13",
+    "Box Spring",
+    "天空-SV"
+   ],
+   "system": "IADS 预警 (抗隐身)",
+   "country": "俄罗斯",
+   "role": "米波两坐标远程警戒雷达(抗隐身)",
+   "purpose": [
+    "early_warning",
+    "search",
+    "acquisition"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "VHF"
+   ],
+   "range_km": 350,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nebo_radar"
+   ]
+  },
+  {
+   "name": "Kasta-2E2 (39N6)",
+   "aliases": [
+    "Kasta-2E2",
+    "39N6",
+    "Flat Face successor",
+    "卡斯塔"
+   ],
+   "system": "IADS 低空补盲",
+   "country": "俄罗斯",
+   "role": "UHF 低空机动补盲探测雷达",
+   "purpose": [
+    "acquisition",
+    "search"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "UHF"
+   ],
+   "range_km": 150,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kasta_2E2"
+   ]
+  },
+  {
+   "name": "Podlet-K1 (48Ya6)",
+   "aliases": [
+    "Podlet-K1",
+    "48Ya6",
+    "Podlet"
+   ],
+   "system": "S-400/IADS 低空",
+   "country": "俄罗斯",
+   "role": "S 波段全高度低空补盲三坐标雷达",
+   "purpose": [
+    "acquisition",
+    "search"
+   ],
+   "tracking_method": "none",
+   "scan_type": "phased",
+   "bands": [
+    "S"
+   ],
+   "range_km": 200,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Podlet-K1"
+   ]
+  },
+  {
+   "name": "Resonance-N",
+   "aliases": [
+    "Resonance-N",
+    "Rezonans-N",
+    "共振"
+   ],
+   "system": "IADS 预警 (抗隐身/反高超)",
+   "country": "俄罗斯",
+   "role": "米波远程抗隐身/反高超预警雷达",
+   "purpose": [
+    "early_warning",
+    "search"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "VHF"
+   ],
+   "range_km": 600,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Rezonans-N"
+   ]
+  },
+  {
+   "name": "91N6A Big Bird (S-500)",
+   "aliases": [
+    "91N6A",
+    "91N6AM",
+    "S-500 警戒雷达"
+   ],
+   "system": "S-500 Prometheus",
+   "country": "俄罗斯",
+   "role": "S-500 远程警戒/战斗管理雷达",
+   "purpose": [
+    "acquisition",
+    "search",
+    "early_warning"
+   ],
+   "tracking_method": "none",
+   "scan_type": "phased",
+   "freq_agile": true,
+   "bands": [
+    "S"
+   ],
+   "range_km": 600,
+   "sources": [
+    "https://en.wikipedia.org/wiki/S-500_missile_system"
+   ]
+  },
+  {
+   "name": "77T6 (S-500)",
+   "aliases": [
+    "77T6",
+    "S-500 制导雷达"
+   ],
+   "system": "S-500 Prometheus",
+   "country": "俄罗斯",
+   "role": "S-500 反导拦截制导雷达",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "track"
+   ],
+   "tracking_method": "monopulse",
+   "scan_type": "phased",
+   "freq_agile": true,
+   "bands": [
+    "X"
+   ],
+   "range_km": 400,
+   "sources": [
+    "https://en.wikipedia.org/wiki/S-500_missile_system"
+   ]
+  },
+  {
+   "name": "AN/SPY-6 (AMDR)",
+   "aliases": [
+    "AN/SPY-6",
+    "SPY-6",
+    "AMDR"
+   ],
+   "system": "Aegis (SM-6, 新型)",
+   "country": "美国",
+   "role": "新型舰载 S 波段 GaN AESA 防空反导雷达",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "track",
+    "search",
+    "acquisition"
+   ],
+   "tracking_method": "monopulse",
+   "scan_type": "phased",
+   "freq_agile": true,
+   "bands": [
+    "S"
+   ],
+   "range_km": 370,
+   "sources": [
+    "https://en.wikipedia.org/wiki/AN/SPY-6"
+   ]
+  },
+  {
+   "name": "Giraffe AMB",
+   "aliases": [
+    "Giraffe AMB",
+    "Giraffe 50AT",
+    "Giraffe",
+    "长颈鹿"
+   ],
+   "system": "NASAMS/IADS (Saab)",
+   "country": "瑞典",
+   "role": "G 波段三坐标机动警戒雷达(低旁瓣、宽带捷变)",
+   "purpose": [
+    "acquisition",
+    "search"
+   ],
+   "tracking_method": "none",
+   "scan_type": "phased",
+   "freq_agile": true,
+   "bands": [
+    "G"
+   ],
+   "range_km": 100,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Giraffe_radar",
+    "Worldwide Equipment Guide Vol.2 (DTIC AD1117055)"
+   ]
+  },
+  {
+   "name": "Blindfire (Rapier)",
+   "aliases": [
+    "Blindfire",
+    "Rapier radar",
+    "DN181"
+   ],
+   "system": "Rapier",
+   "country": "英国",
+   "role": "Ku 波段单脉冲跟踪/制导雷达",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "track"
+   ],
+   "tracking_method": "monopulse",
+   "bands": [
+    "Ku"
+   ],
+   "range_km": 15,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Rapier_(missile)"
+   ]
+  },
+  {
+   "name": "Crotale 制导雷达",
+   "aliases": [
+    "Crotale radar",
+    "响尾蛇雷达",
+    "Crotale NG"
+   ],
+   "system": "Crotale",
+   "country": "法国",
+   "role": "近程 SAM 跟踪/制导雷达(Ku 单脉冲)",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "track"
+   ],
+   "tracking_method": "monopulse",
+   "bands": [
+    "Ku"
+   ],
+   "range_km": 20,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Crotale_(missile)"
+   ]
+  },
+  {
+   "name": "RAT-31DL",
+   "aliases": [
+    "RAT-31DL",
+    "RAT 31",
+    "Leonardo RAT-31"
+   ],
+   "system": "IADS 远程警戒 (西方)",
+   "country": "意大利",
+   "role": "L 波段远程三坐标固定/机动警戒雷达",
+   "purpose": [
+    "early_warning",
+    "search",
+    "acquisition"
+   ],
+   "tracking_method": "none",
+   "scan_type": "phased",
+   "bands": [
+    "L"
+   ],
+   "range_km": 470,
+   "sources": [
+    "https://en.wikipedia.org/wiki/RAT-31DL"
+   ]
+  },
+  {
+   "name": "JY-26 Skywatch-U",
+   "aliases": [
+    "JY-26",
+    "Skywatch-U",
+    "对空情报雷达U"
+   ],
+   "system": "IADS 预警 (中国)",
+   "country": "中国",
+   "role": "UHF 有源相控阵远程抗隐身情报雷达",
+   "purpose": [
+    "early_warning",
+    "search",
+    "acquisition"
+   ],
+   "tracking_method": "none",
+   "scan_type": "phased",
+   "freq_agile": true,
+   "bands": [
+    "UHF"
+   ],
+   "range_km": 500,
+   "sources": [
+    "https://en.wikipedia.org/wiki/JY-26"
+   ]
+  },
+  {
+   "name": "YLC-8B",
+   "aliases": [
+    "YLC-8B",
+    "YLC-8",
+    "反隐身雷达"
+   ],
+   "system": "IADS 预警 (中国)",
+   "country": "中国",
+   "role": "UHF 远程抗隐身警戒雷达",
+   "purpose": [
+    "early_warning",
+    "search"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "UHF"
+   ],
+   "range_km": 500,
+   "sources": [
+    "https://en.wikipedia.org/wiki/YLC-8B"
+   ]
+  },
+  {
+   "name": "Type 346 Dragon Eye",
+   "aliases": [
+    "Type 346",
+    "Dragon Eye",
+    "346A",
+    "龙眼"
+   ],
+   "system": "舰载防空 (HHQ-9)",
+   "country": "中国",
+   "role": "舰载 S 波段 AESA 多功能相控阵雷达",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "track",
+    "search",
+    "acquisition"
+   ],
+   "tracking_method": "monopulse",
+   "scan_type": "phased",
+   "freq_agile": true,
+   "bands": [
+    "S"
+   ],
+   "range_km": 300,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Type_346_radar"
+   ]
+  },
+  {
+   "name": "HQ-22 制导雷达",
+   "aliases": [
+    "HQ-22 radar",
+    "红旗-22 雷达",
+    "FK-3 radar"
+   ],
+   "system": "HQ-22 (红旗-22)",
+   "country": "中国",
+   "role": "中远程 SAM 相控阵搜索/制导雷达",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "acquisition",
+    "track"
+   ],
+   "tracking_method": "monopulse",
+   "scan_type": "phased",
+   "bands": [
+    "C"
+   ],
+   "range_km": 170,
+   "sources": [
+    "https://en.wikipedia.org/wiki/HQ-22"
+   ]
+  },
+  {
+   "name": "Bavar-373 雷达 (Meraj-4)",
+   "aliases": [
+    "Bavar-373 radar",
+    "Meraj-4",
+    "Sayyad radar"
+   ],
+   "system": "Bavar-373",
+   "country": "伊朗",
+   "role": "国产远程 SAM 相控阵搜索/制导雷达",
+   "purpose": [
+    "fire_control",
+    "SAM_guidance",
+    "track",
+    "acquisition"
+   ],
+   "tracking_method": "monopulse",
+   "scan_type": "phased",
+   "bands": [
+    "S"
+   ],
+   "range_km": 300,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bavar-373"
+   ]
+  },
+  {
+   "name": "GUN DISH (1RL33)",
+   "aliases": [
+    "GUN DISH",
+    "1RL33",
+    "1RL33M1",
+    "ZSU-23-4 radar",
+    "Shilka radar"
+   ],
+   "system": "ZSU-23-4 Shilka",
+   "country": "俄罗斯/苏联",
+   "role": "石勒喀 自行高炮 截获/火控雷达(J 波段单脉冲)",
+   "purpose": [
+    "fire_control",
+    "acquisition",
+    "track"
+   ],
+   "tracking_method": "monopulse",
+   "bands": [
+    "J"
+   ],
+   "frequency_GHz": 15.0,
+   "range_km": 20,
+   "sources": [
+    "Worldwide Equipment Guide Vol.2 Air & Air Defense (DTIC AD1117055)"
+   ]
+  },
+  {
+   "name": "FIRE CAN (SON-9)",
+   "aliases": [
+    "FIRE CAN",
+    "SON-9",
+    "SON-9A",
+    "灭火罐"
+   ],
+   "system": "AAA 火控 (57/100mm 高炮)",
+   "country": "俄罗斯/苏联",
+   "role": "高炮火控雷达(E 波段，峰值300kW)",
+   "purpose": [
+    "fire_control",
+    "track"
+   ],
+   "tracking_method": "conical_scan",
+   "bands": [
+    "E"
+   ],
+   "frequency_GHz": 2.8,
+   "peak_power_kW": 300,
+   "range_km": 80,
+   "sources": [
+    "Worldwide Equipment Guide Vol.2 Air & Air Defense (DTIC AD1117055)"
+   ]
+  },
+  {
+   "name": "DOG EAR",
+   "aliases": [
+    "DOG EAR",
+    "Sborka radar",
+    "9S80",
+    "狗耳"
+   ],
+   "system": "Sborka AD ACV (配近程 SAM)",
+   "country": "俄罗斯",
+   "role": "营级目标截获雷达(F/G 波段)",
+   "purpose": [
+    "acquisition",
+    "search"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "F",
+    "G"
+   ],
+   "range_km": 80,
+   "sources": [
+    "Worldwide Equipment Guide Vol.2 Air & Air Defense (DTIC AD1117055)"
+   ]
+  },
+  {
+   "name": "KNIFE REST (P-10)",
+   "aliases": [
+    "KNIFE REST",
+    "P-10",
+    "刀架"
+   ],
+   "system": "IADS 预警 (legacy)",
+   "country": "俄罗斯/苏联",
+   "role": "米波早期预警雷达",
+   "purpose": [
+    "early_warning",
+    "search"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "A"
+   ],
+   "range_km": 370,
+   "sources": [
+    "Worldwide Equipment Guide Vol.2 Air & Air Defense (DTIC AD1117055)"
+   ]
+  },
+  {
+   "name": "Skyguard",
+   "aliases": [
+    "Skyguard",
+    "Skyguard Mk II",
+    "天空卫士"
+   ],
+   "system": "Skyguard (高炮/Aspide 火控)",
+   "country": "瑞士",
+   "role": "高炮/SAM 双功能截获与火控雷达(I/J 多普勒 MTI)",
+   "purpose": [
+    "fire_control",
+    "acquisition",
+    "track"
+   ],
+   "tracking_method": "monopulse",
+   "bands": [
+    "I",
+    "J"
+   ],
+   "frequency_GHz": 14.0,
+   "range_km": 45,
+   "sources": [
+    "Worldwide Equipment Guide Vol.2 Air & Air Defense (DTIC AD1117055)"
+   ]
+  },
+  {
+   "name": "SQUAT EYE (P-15M)",
+   "aliases": [
+    "SQUAT EYE",
+    "P-15M",
+    "蹲眼"
+   ],
+   "system": "IADS 低空截获 (配 SA-3)",
+   "country": "俄罗斯/苏联",
+   "role": "低空目标截获雷达(替代 Flat Face)",
+   "purpose": [
+    "acquisition",
+    "search"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "C"
+   ],
+   "range_km": 128,
+   "sources": [
+    "Worldwide Equipment Guide Vol.2 Air & Air Defense (DTIC AD1117055)"
+   ]
+  },
+  {
+   "name": "THIN SKIN (PRV-9/PRV-13)",
+   "aliases": [
+    "THIN SKIN",
+    "PRV-9",
+    "PRV-13",
+    "薄皮"
+   ],
+   "system": "IADS 测高 (配多型 SAM)",
+   "country": "俄罗斯/苏联",
+   "role": "测高雷达(H/I 波段，6-10GHz)",
+   "purpose": [
+    "acquisition",
+    "track"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "H",
+    "I"
+   ],
+   "frequency_GHz": 8.0,
+   "range_km": 240,
+   "sources": [
+    "Worldwide Equipment Guide Vol.2 Air & Air Defense (DTIC AD1117055)"
+   ]
+  },
+  {
+   "name": "ODD PAIR (PRV-16)",
+   "aliases": [
+    "ODD PAIR",
+    "PRV-16",
+    "奇对"
+   ],
+   "system": "IADS 测高",
+   "country": "俄罗斯/苏联",
+   "role": "E 波段测高雷达(SIDE NET 后继)",
+   "purpose": [
+    "acquisition",
+    "track"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "E"
+   ],
+   "range_km": 200,
+   "sources": [
+    "Worldwide Equipment Guide Vol.2 Air & Air Defense (DTIC AD1117055)"
+   ]
+  },
+  {
+   "name": "BIG BACK",
+   "aliases": [
+    "BIG BACK",
+    "P-90",
+    "大背"
+   ],
+   "system": "IADS 战略预警",
+   "country": "俄罗斯/苏联",
+   "role": "L 波段三坐标超远程早期预警雷达",
+   "purpose": [
+    "early_warning",
+    "search"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "L"
+   ],
+   "range_km": 600,
+   "sources": [
+    "Worldwide Equipment Guide Vol.2 Air & Air Defense (DTIC AD1117055)"
+   ]
+  },
+  {
+   "name": "BACK TRAP",
+   "aliases": [
+    "BACK TRAP",
+    "BACK NET",
+    "5N87",
+    "ST-67",
+    "背陷阱"
+   ],
+   "system": "IADS 战略预警",
+   "country": "俄罗斯/苏联",
+   "role": "米波(VHF,172MHz)超远程早期预警雷达",
+   "purpose": [
+    "early_warning",
+    "search"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "VHF"
+   ],
+   "frequency_GHz": 0.172,
+   "range_km": 600,
+   "sources": [
+    "Worldwide Equipment Guide Vol.2 Air & Air Defense (DTIC AD1117055)"
+   ]
+  },
+  {
+   "name": "Mirador IV",
+   "aliases": [
+    "Mirador IV",
+    "Crotale NG radar",
+    "米拉多"
+   ],
+   "system": "Crotale NG",
+   "country": "法国",
+   "role": "Crotale NG 脉冲多普勒目标截获雷达(E 波段，TWS 12 目标)",
+   "purpose": [
+    "acquisition",
+    "search"
+   ],
+   "tracking_method": "TWS",
+   "bands": [
+    "E"
+   ],
+   "range_km": 18,
+   "sources": [
+    "Worldwide Equipment Guide Vol.2 Air & Air Defense (DTIC AD1117055)"
+   ]
+  },
+  {
+   "name": "Samantha",
+   "aliases": [
+    "Samantha",
+    "Samantha radar"
+   ],
+   "system": "Mistral/MPCV 防空",
+   "country": "法国",
+   "role": "近程防空目标截获/告警雷达",
+   "purpose": [
+    "acquisition",
+    "early_warning"
+   ],
+   "tracking_method": "none",
+   "range_km": 20,
+   "sources": [
+    "Worldwide Equipment Guide Vol.2 Air & Air Defense (DTIC AD1117055)"
+   ]
+  },
+  {
+   "name": "TOKEN (P-20)",
+   "aliases": [
+    "TOKEN",
+    "P-20",
+    "Pereskop",
+    "令牌"
+   ],
+   "system": "IADS 警戒/引导 (legacy)",
+   "country": "俄罗斯/苏联",
+   "role": "S 波段对空警戒/引导雷达",
+   "purpose": [
+    "early_warning",
+    "search",
+    "GCI"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "S"
+   ],
+   "frequency_GHz": 3.0,
+   "range_km": 300,
+   "sources": [
+    "https://www.globalsecurity.org/military/world/russia/token.htm"
+   ]
+  },
+  {
+   "name": "BIG BAR (P-30M Saturn)",
+   "aliases": [
+    "BIG BAR",
+    "P-30M",
+    "Saturn",
+    "大杆"
+   ],
+   "system": "IADS 警戒 (legacy)",
+   "country": "俄罗斯/苏联",
+   "role": "C 波段对空警戒雷达",
+   "purpose": [
+    "search",
+    "early_warning"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "C"
+   ],
+   "range_km": 250,
+   "sources": [
+    "https://www.globalsecurity.org/military/world/russia/big-bar.htm"
+   ]
+  },
+  {
+   "name": "BIG MESH (P-30 Khrustal)",
+   "aliases": [
+    "BIG MESH",
+    "P-30",
+    "Khrustal",
+    "大网"
+   ],
+   "system": "IADS 警戒 (legacy)",
+   "country": "俄罗斯/苏联",
+   "role": "S 波段对空警戒雷达",
+   "purpose": [
+    "search",
+    "early_warning"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "S"
+   ],
+   "range_km": 180,
+   "sources": [
+    "https://www.globalsecurity.org/military/world/russia/big-mesh.htm"
+   ]
+  },
+  {
+   "name": "GAGE (Kama RLK)",
+   "aliases": [
+    "GAGE",
+    "Kama",
+    "Kama RLK",
+    "标尺"
+   ],
+   "system": "IADS 警戒/引导 (legacy)",
+   "country": "俄罗斯/苏联",
+   "role": "S 波段对空警戒/引导雷达",
+   "purpose": [
+    "search",
+    "GCI",
+    "early_warning"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "S"
+   ],
+   "frequency_GHz": 3.0,
+   "range_km": 250,
+   "sources": [
+    "https://www.globalsecurity.org/military/world/russia/gage.htm"
+   ]
+  },
+  {
+   "name": "DUMBO (P-3 Pegmatite)",
+   "aliases": [
+    "DUMBO",
+    "P-3",
+    "Pegmatite",
+    "小飞象"
+   ],
+   "system": "IADS 预警 (legacy)",
+   "country": "俄罗斯/苏联",
+   "role": "米波早期预警雷达",
+   "purpose": [
+    "early_warning",
+    "search"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "VHF"
+   ],
+   "range_km": 130,
+   "sources": [
+    "https://www.globalsecurity.org/military/world/russia/dumbo.htm"
+   ]
+  },
+  {
+   "name": "PATTY CAKE (PRV-9)",
+   "aliases": [
+    "PATTY CAKE",
+    "PRV-9",
+    "1RL19",
+    "拍饼"
+   ],
+   "system": "IADS 测高 (legacy)",
+   "country": "俄罗斯/苏联",
+   "role": "测高雷达",
+   "purpose": [
+    "acquisition",
+    "track"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "E"
+   ],
+   "range_km": 150,
+   "sources": [
+    "https://www.globalsecurity.org/military/world/russia/patty-cake.htm"
+   ]
+  },
+  {
+   "name": "ODD GROUP (PRV-17)",
+   "aliases": [
+    "ODD GROUP",
+    "PRV-17",
+    "奇组"
+   ],
+   "system": "IADS 测高",
+   "country": "俄罗斯/苏联",
+   "role": "测高雷达(配 S-300 等)",
+   "purpose": [
+    "acquisition",
+    "track"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "E"
+   ],
+   "range_km": 180,
+   "sources": [
+    "https://www.globalsecurity.org/military/world/russia/odd-group.htm"
+   ]
+  },
+  {
+   "name": "1L122 Garmon",
+   "aliases": [
+    "1L122",
+    "Garmon",
+    "Harmonium",
+    "Accordion",
+    "加尔蒙"
+   ],
+   "system": "IADS 机动探测 (抗隐身)",
+   "country": "俄罗斯",
+   "role": "UHF/L 波段机动小型抗隐身目标探测雷达",
+   "purpose": [
+    "acquisition",
+    "search"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "UHF",
+    "L"
+   ],
+   "range_km": 80,
+   "sources": [
+    "https://www.globalsecurity.org/military/world/russia/garmon.htm"
+   ]
+  },
+  {
+   "name": "1L125 Niobium-SV",
+   "aliases": [
+    "Niobium",
+    "Niobium-SV",
+    "Niobiy",
+    "1L125",
+    "铌"
+   ],
+   "system": "IADS 预警 (抗隐身)",
+   "country": "俄罗斯",
+   "role": "米波(VHF)机动三坐标远程抗隐身警戒雷达",
+   "purpose": [
+    "early_warning",
+    "search",
+    "acquisition"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "VHF"
+   ],
+   "range_km": 500,
+   "sources": [
+    "https://www.globalsecurity.org/military/world/russia/niobium.htm"
+   ]
+  },
+  {
+   "name": "P-70 Lena-M",
+   "aliases": [
+    "P-70",
+    "Lena-M",
+    "勒拿"
+   ],
+   "system": "IADS 预警 (legacy)",
+   "country": "俄罗斯/苏联",
+   "role": "米波远程对空警戒雷达",
+   "purpose": [
+    "early_warning",
+    "search"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "VHF"
+   ],
+   "range_km": 400,
+   "sources": [
+    "https://www.globalsecurity.org/military/world/russia/rus-2.htm"
+   ]
+  },
+  {
+   "name": "Podsolnukh-E",
+   "aliases": [
+    "Podsolnukh",
+    "Podsolnukh-E",
+    "Sunflower",
+    "向日葵"
+   ],
+   "system": "IADS 超视距",
+   "country": "俄罗斯",
+   "role": "HF 表面波超视距雷达(探低空/海面/抗隐身)",
+   "purpose": [
+    "early_warning",
+    "search",
+    "acquisition"
+   ],
+   "tracking_method": "none",
+   "bands": [
+    "HF"
+   ],
+   "range_km": 450,
+   "sources": [
+    "https://www.globalsecurity.org/military/world/russia/podsolnukh.htm"
+   ]
+  }
+ ]
+}
